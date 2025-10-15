@@ -1,0 +1,349 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotPetya: The Global Cyber Disaster</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the infographic elements */
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Cyberpunk Text Shadow for titles (for visual pop) */
+        .cyber-text {
+            text-shadow: 0 0 7px rgba(52, 211, 163, 0.7), 0 0 10px rgba(52, 211, 163, 0.5);
+        }
+        
+        /* Kill Chain Step Styling */
+        .kill-chain-step {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .kill-chain-step:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(52, 211, 163, 0.8);
+        }
+        .kill-chain-step.active {
+             border-color: #34d399; /* teal-400 */
+             background-color: rgba(52, 211, 163, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Header / Hero Section -->
+        <header class="text-center mb-16 pt-8">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-teal-400 cyber-text mb-4">
+                NotPetya
+            </h1>
+            <p class="text-xl md:text-3xl text-gray-300 font-light">
+                The Global Cyber Disaster of 2017
+            </p>
+        </header>
+
+        <!-- 1. The Overview -->
+        <section id="overview" class="mb-20 p-8 bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-bold mb-4 border-b-2 border-teal-500 pb-2">What Was NotPetya?</h2>
+            <div class="md:flex md:space-x-8">
+                <div class="md:w-1/2">
+                    <p class="text-lg leading-relaxed mb-4">
+                        On June 27, 2017, the world witnessed an unprecedented cyber attack masquerading as a ransomware campaign. Named "NotPetya" (a variant of the Petya malware), it quickly became the most destructive and costly cyber attack in history.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        It targeted the master boot record (MBR) and the file system, but its true objective wasn't profit—it was **destruction**. NotPetya was, in reality, a <span class="text-red-400 font-semibold">wiper</span>, permanently corrupting data and crippling organizations worldwide.
+                    </p>
+                </div>
+                <div class="md:w-1/2 mt-6 md:mt-0 space-y-3">
+                    <div class="p-4 bg-gray-700 rounded-lg">
+                        <p class="text-sm font-medium text-teal-400">INFECTION DATE</p>
+                        <p class="text-2xl font-semibold">June 27, 2017</p>
+                    </div>
+                    <div class="p-4 bg-gray-700 rounded-lg">
+                        <p class="text-sm font-medium text-teal-400">PRIMARY VECTOR</p>
+                        <p class="text-2xl font-semibold">MeDoc Software Update</p>
+                    </div>
+                    <div class="p-4 bg-gray-700 rounded-lg">
+                        <p class="text-sm font-medium text-teal-400">TOTAL ESTIMATED DAMAGE</p>
+                        <p class="text-2xl font-semibold text-red-400">$10 Billion+</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. The Kill Chain (Interactive) -->
+        <section id="kill-chain" class="mb-20 p-8 rounded-xl">
+            <h2 class="text-3xl font-bold mb-8 text-center text-teal-400">The NotPetya Kill Chain</h2>
+
+            <!-- Clickable Steps -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <!-- Step 1 -->
+                <div data-step-id="1" class="kill-chain-step p-6 border-2 border-gray-600 rounded-xl hover:shadow-lg hover:border-teal-400 text-center bg-gray-800">
+                    <span class="text-4xl font-extrabold text-teal-400 block mb-2">1</span>
+                    <h3 class="font-semibold text-lg">Initial Access (MeDoc)</h3>
+                    <p class="text-sm text-gray-400">Compromised software supply chain.</p>
+                </div>
+                <!-- Step 2 -->
+                <div data-step-id="2" class="kill-chain-step p-6 border-2 border-gray-600 rounded-xl hover:shadow-lg hover:border-teal-400 text-center bg-gray-800">
+                    <span class="text-4xl font-extrabold text-teal-400 block mb-2">2</span>
+                    <h3 class="font-semibold text-lg">Payload Delivery</h3>
+                    <p class="text-sm text-gray-400">Drops MBR modifier and file encryptor.</p>
+                </div>
+                <!-- Step 3 -->
+                <div data-step-id="3" class="kill-chain-step p-6 border-2 border-gray-600 rounded-xl hover:shadow-lg hover:border-teal-400 text-center bg-gray-800">
+                    <span class="text-4xl font-extrabold text-teal-400 block mb-2">3</span>
+                    <h3 class="font-semibold text-lg">Lateral Movement</h3>
+                    <p class="text-sm text-gray-400">Uses EternalBlue and admin tools to spread.</p>
+                </div>
+                <!-- Step 4 -->
+                <div data-step-id="4" class="kill-chain-step p-6 border-2 border-gray-600 rounded-xl hover:shadow-lg hover:border-teal-400 text-center bg-gray-800">
+                    <span class="text-4xl font-extrabold text-teal-400 block mb-2">4</span>
+                    <h3 class="font-semibold text-lg">Wipe/Execution</h3>
+                    <p class="text-sm text-gray-400">MBR is overwritten, files are corrupted.</p>
+                </div>
+            </div>
+
+            <!-- Kill Chain Details Pane (Hidden until a step is clicked) -->
+            <div id="kill-chain-details" class="p-6 md:p-10 bg-gray-700 rounded-xl shadow-inner border-l-4 border-red-500 hidden">
+                <h3 id="detail-title" class="text-2xl font-bold mb-3 text-red-400">Select a Step Above</h3>
+                <p id="detail-content" class="text-gray-200">Click on any of the four steps in the Kill Chain above to see a deep dive into how NotPetya compromised and propagated across global systems.</p>
+            </div>
+        </section>
+
+        <!-- 3. Wiper vs. Ransomware Toggle (Interactive) -->
+        <section id="wiper-toggle" class="mb-20 p-8 bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-bold mb-4 border-b-2 border-red-500 pb-2 text-red-400">Wiper vs. Ransomware: The Deception</h2>
+
+            <div class="flex justify-center items-center space-x-4 my-6">
+                <!-- Toggle Switch -->
+                <span class="text-2xl font-bold text-teal-400 transition duration-300" id="label-ransomware">RANSOMWARE</span>
+                <label for="toggle" class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" value="" id="toggle" class="sr-only peer">
+                    <div class="w-14 h-7 bg-gray-500 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-red-600"></div>
+                </label>
+                <span class="text-2xl font-bold text-gray-400 transition duration-300" id="label-wiper">WIPER</span>
+            </div>
+
+            <!-- Ransomware View (Default) -->
+            <div id="ransomware-view" class="p-6 bg-gray-700 rounded-lg transition duration-500 ease-in-out">
+                <h3 class="text-xl font-semibold mb-3 text-teal-400">The Ransomware Pretense</h3>
+                <p class="text-gray-300">NotPetya displayed a classic ransom note demanding $300 in Bitcoin. However, the payment system was fundamentally flawed. The email address used for payment verification was immediately shut down by the service provider, making decryption impossible.</p>
+                <p class="text-sm italic mt-2">"If you see this text, then your files are no longer available. You can restore most of your files by paying $300 in Bitcoin."</p>
+            </div>
+
+            <!-- Wiper View (Hidden by Default) -->
+            <div id="wiper-view" class="p-6 bg-gray-700 rounded-lg transition duration-500 ease-in-out hidden">
+                <h3 class="text-xl font-semibold mb-3 text-red-400">The Wiper Reality</h3>
+                <p class="text-gray-300">NotPetya used a faulty and destructive encryption routine, specifically corrupting the Master File Table (MFT) and Master Boot Record (MBR). This corruption was designed to be <span class="font-bold">irreversible</span>. The malware's goal was not financial gain, but permanent data destruction and maximum operational disruption, confirming its role as a cyber-weapon.</p>
+            </div>
+        </section>
+
+        <!-- 4. Impact: Financial Damage (Stylized Infographic) -->
+        <section id="impact" class="mb-20 p-8 rounded-xl">
+            <h2 class="text-3xl font-bold mb-8 text-center text-teal-400">The Financial Fallout: Crippling Global Corporations</h2>
+            <div class="bg-gray-800 p-8 rounded-xl shadow-2xl">
+                <p class="text-2xl text-center mb-6 font-semibold text-red-400">Total Estimated Cost: Over $10,000,000,000</p>
+                
+                <div class="space-y-6">
+                    <!-- Maersk -->
+                    <div class="p-4 bg-gray-700 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold">A.P. Møller–Mærsk (Shipping)</h4>
+                            <p class="text-gray-400">Global container shipping, 76 ports paralyzed.</p>
+                        </div>
+                        <div class="text-right mt-2 sm:mt-0 sm:ml-4">
+                            <span class="text-3xl font-extrabold text-red-400">$300M+</span>
+                        </div>
+                    </div>
+                    <!-- FedEx/TNT -->
+                    <div class="p-4 bg-gray-700 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold">FedEx / TNT Express (Logistics)</h4>
+                            <p class="text-gray-400">TNT Express systems were entirely shut down globally.</p>
+                        </div>
+                        <div class="text-right mt-2 sm:mt-0 sm:ml-4">
+                            <span class="text-3xl font-extrabold text-red-400">$400M+</span>
+                        </div>
+                    </div>
+                    <!-- Merck -->
+                    <div class="p-4 bg-gray-700 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold">Merck (Pharmaceuticals)</h4>
+                            <p class="text-gray-400">Production and R&D systems damaged across all sites.</p>
+                        </div>
+                        <div class="text-right mt-2 sm:mt-0 sm:ml-4">
+                            <span class="text-3xl font-extrabold text-red-400">$870M+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-center text-sm text-gray-500 mt-6">Costs reflect lost revenue, recovery expenses, and permanent data loss.</p>
+            </div>
+        </section>
+
+        <!-- 5. Attribution and Lessons Learned (Interactive Accordion) -->
+        <section id="lessons" class="mb-20 p-8 rounded-xl">
+            <h2 class="text-3xl font-bold mb-8 text-center text-teal-400">Attribution & Key Lessons Learned</h2>
+
+            <div class="space-y-4">
+                <!-- Accordion Item 1: Attribution -->
+                <div class="accordion-item bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-xl flex justify-between items-center transition duration-300 hover:bg-gray-700">
+                        Official Attribution: Who Was Responsible?
+                        <svg class="w-6 h-6 transform rotate-0 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content p-5 pt-0 text-gray-300 border-t border-teal-500/30 hidden">
+                        <p class="mb-3">The governments of the United States, the United Kingdom, and other nations formally attributed the NotPetya attack to the **Russian military intelligence (GRU)**, specifically the threat actor known as **"Sandworm"**.</p>
+                        <p>The attack's strategic nature, primarily targeting Ukraine's infrastructure and supply chains, confirmed it as a state-sponsored cyber-warfare operation.</p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 2: Lesson 1 (Patching) -->
+                <div class="accordion-item bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-xl flex justify-between items-center transition duration-300 hover:bg-gray-700">
+                        Lesson 1: The Critical Need for Patching
+                        <svg class="w-6 h-6 transform rotate-0 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content p-5 pt-0 text-gray-300 border-t border-teal-500/30 hidden">
+                        <p>NotPetya leveraged the **EternalBlue** exploit (Microsoft vulnerability MS17-010). Although a patch was released months earlier, systems that had not applied it were instantly compromised. **Action:** Implement rigorous, timely patching policies.</p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 3: Lesson 2 (Segmentation) -->
+                <div class="accordion-item bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-xl flex justify-between items-center transition duration-300 hover:bg-gray-700">
+                        Lesson 2: Network Segmentation is VITAL
+                        <svg class="w-6 h-6 transform rotate-0 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content p-5 pt-0 text-gray-300 border-t border-teal-500/30 hidden">
+                        <p>NotPetya spread rapidly because many infected networks were flat. Proper network segmentation (breaking the network into smaller, isolated zones) would have contained the outbreak to a single part of the organization. **Action:** Separate critical systems from general user networks.</p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 4: Lesson 3 (Supply Chain) -->
+                <div class="accordion-item bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-xl flex justify-between items-center transition duration-300 hover:bg-gray-700">
+                        Lesson 3: Securing the Software Supply Chain
+                        <svg class="w-6 h-6 transform rotate-0 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content p-5 pt-0 text-gray-300 border-t border-teal-500/30 hidden">
+                        <p>The primary vector was a legitimate, digitally signed update for MeDoc, a Ukrainian accounting software. This proved that relying solely on digital signatures is insufficient. **Action:** Implement rigorous code integrity and continuous monitoring of third-party vendors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 py-8 border-t border-gray-700 mt-10">
+            <p>Interactive Infographic created for educational purposes on the NotPetya Attack (2017).</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Data for the Kill Chain Detail Panel
+        const killChainData = {
+            1: {
+                title: "Step 1: Initial Access (MeDoc)",
+                content: "The attackers compromised the update server for MeDoc, a popular Ukrainian accounting software. They injected their malware into a legitimate software update, distributing NotPetya through a trusted supply chain channel, primarily affecting Ukrainian targets first."
+            },
+            2: {
+                title: "Step 2: Payload Delivery & Disk Overwrite",
+                content: "Once executed, NotPetya waited an hour before rebooting the system. Before rebooting, it encrypted the Master File Table (MFT) and the Master Boot Record (MBR), which are essential for the operating system to boot and locate files. This process renders the system unbootable."
+            },
+            3: {
+                title: "Step 3: Lateral Movement (EternalBlue & Admin Tools)",
+                content: "NotPetya spreads aggressively using two methods: (1) The EternalBlue exploit (MS17-010) against unpatched machines. (2) Stealing credentials and using legitimate administrative tools like PsExec and WMIC to jump to patched machines, ensuring maximum damage and fast propagation."
+            },
+            4: {
+                title: "Step 4: Wipe/Execution - The Fatal Reboot",
+                content: "Upon rebooting, the victim is shown the fake ransom screen. However, because the MFT and MBR are destroyed with no valid recovery key, the data is irreversibly destroyed. The damage is complete, confirming NotPetya's true intent as a wiper."
+            }
+        };
+
+        const detailsPanel = document.getElementById('kill-chain-details');
+        const detailTitle = document.getElementById('detail-title');
+        const detailContent = document.getElementById('detail-content');
+        const killChainSteps = document.querySelectorAll('.kill-chain-step');
+
+        // Kill Chain Interactivity Logic
+        killChainSteps.forEach(step => {
+            step.addEventListener('click', function() {
+                const stepId = this.dataset.stepId;
+                const data = killChainData[stepId];
+
+                // Update panel content
+                detailsPanel.classList.remove('hidden');
+                detailTitle.textContent = data.title;
+                detailContent.textContent = data.content;
+
+                // Update active state visuals
+                killChainSteps.forEach(s => s.classList.remove('active', 'border-teal-400', 'bg-teal-900/10'));
+                this.classList.add('active', 'border-teal-400', 'bg-teal-900/10');
+            });
+        });
+
+
+        // Wiper/Ransomware Toggle Logic
+        const toggleSwitch = document.getElementById('toggle');
+        const ransomwareView = document.getElementById('ransomware-view');
+        const wiperView = document.getElementById('wiper-view');
+        const labelRansomware = document.getElementById('label-ransomware');
+        const labelWiper = document.getElementById('label-wiper');
+
+        toggleSwitch.addEventListener('change', function() {
+            if (this.checked) {
+                // Show Wiper (Red State)
+                ransomwareView.classList.add('hidden');
+                wiperView.classList.remove('hidden');
+                labelRansomware.classList.remove('text-teal-400', 'font-bold');
+                labelRansomware.classList.add('text-gray-400');
+                labelWiper.classList.add('text-red-400', 'font-bold');
+                labelWiper.classList.remove('text-gray-400');
+            } else {
+                // Show Ransomware (Teal State)
+                ransomwareView.classList.remove('hidden');
+                wiperView.classList.add('hidden');
+                labelRansomware.classList.add('text-teal-400', 'font-bold');
+                labelRansomware.classList.remove('text-gray-400');
+                labelWiper.classList.remove('text-red-400', 'font-bold');
+                labelWiper.classList.add('text-gray-400');
+            }
+        });
+
+        // Initialize Toggle to Ransomware view on load
+        labelRansomware.classList.add('text-teal-400', 'font-bold');
+        labelWiper.classList.add('text-gray-400');
+        toggleSwitch.checked = false; 
+
+        // Accordion (Lessons Learned) Logic
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            const icon = item.querySelector('svg');
+
+            header.addEventListener('click', () => {
+                const isHidden = content.classList.contains('hidden');
+
+                // Close all other items
+                document.querySelectorAll('.accordion-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.accordion-header svg').forEach(i => i.classList.remove('rotate-180'));
+                document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('text-teal-400'));
+
+                if (isHidden) {
+                    // Open the clicked item
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                    header.classList.add('text-teal-400');
+                } else {
+                    // Close the clicked item
+                    content.classList.add('hidden');
+                    icon.classList.remove('rotate-180');
+                    header.classList.remove('text-teal-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
